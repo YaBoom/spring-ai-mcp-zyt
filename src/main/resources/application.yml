@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: spring-ai-mcp-demo
+  
+  # 启用 Virtual Threads（Java 21+）
+  threads:
+    virtual:
+      enabled: true
+  
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.7
+          max-tokens: 2000
+
+# 日志配置
+logging:
+  level:
+    com.example.mcp: DEBUG
+    io.modelcontextprotocol: DEBUG
+    org.springframework.ai: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Server 配置（仅 Web 模式需要）
+server:
+  port: 8080
